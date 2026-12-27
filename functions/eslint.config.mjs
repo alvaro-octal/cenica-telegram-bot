@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import tseslint from 'typescript-eslint';
 import globals from 'globals';
 import js from '@eslint/js';
+import { importX } from 'eslint-plugin-import-x';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,14 +20,10 @@ export default tseslint.config(
     {
         ignores: ['lib/**/*', 'eslint.config.mjs'],
     },
-    ...compat.extends(
-        'eslint:recommended',
-        'plugin:import/errors',
-        'plugin:import/warnings',
-        'plugin:import/typescript',
-        'google',
-        'plugin:@typescript-eslint/recommended',
-    ),
+    ...compat.extends('eslint:recommended', 'google', 'plugin:@typescript-eslint/recommended'),
+    importX.flatConfigs.errors,
+    importX.flatConfigs.warnings,
+    importX.flatConfigs.typescript,
     {
         languageOptions: {
             globals: {
@@ -36,7 +33,7 @@ export default tseslint.config(
         },
         rules: {
             quotes: ['error', 'single'],
-            'import/no-unresolved': 0,
+            'import-x/no-unresolved': 0,
             'object-curly-spacing': ['error', 'always'],
             indent: ['error', 4],
             'max-len': ['error', { code: 120 }],
